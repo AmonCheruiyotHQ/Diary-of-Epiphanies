@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diary of Epiphanies - A Boy to Man Journey</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+        }
+
+        header {
+            background: linear-gradient(135deg, #3498db 0%, #2c3e50 100%);
+            color: white;
+            padding: 2rem 0;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            font-style: italic;
+        }
+
+        nav {
+            background: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #3498db;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #2980b9;
+        }
+
+        .hero {
+            background: white;
+            padding: 3rem 0;
+            text-align: center;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #3498db;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #555;
+            max-width: 800px;
+            margin: 0 auto;
+            font-style: italic;
+        }
+
+        .content {
+            padding: 3rem 0;
+        }
+
+        .posts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .post-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .post-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .post-image {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .post-content {
+            padding: 1.5rem;
+        }
+
+        .post-category {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .post-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+        }
+
+        .post-excerpt {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .post-meta {
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        .post-detail {
+            display: none;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            margin-top: 2rem;
+        }
+
+        .post-detail.active {
+            display: block;
+        }
+
+        .post-detail h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+        }
+
+        .post-detail .meta {
+            color: #999;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .post-detail .content-body {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .post-detail .content-body p {
+            margin-bottom: 15px;
+        }
+
+        .post-detail .content-body strong {
+            color: #2c3e50;
+        }
+
+        .intro-box {
+            background-color: #eaf6ff;
+            border-left: 5px solid #3498db;
+            padding: 15px;
+            margin: 20px 0;
+            font-style: italic;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            text-decoration: none;
+            margin-bottom: 2rem;
+            transition: background 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #2980b9;
+        }
+
+        .about-section {
+            display: none;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            margin-top: 2rem;
+        }
+
+        .about-section.active {
+            display: block;
+        }
+
+        .about-section h2 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+        }
+
+        .about-section p {
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .posts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .post-detail, .about-section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">🤖 Diary of Epiphanies</div>
+            <div class="tagline">They say a boy is born, but a man is built.</div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#" onclick="showHome(); return false;">Home</a></li>
+                <li><a href="#" onclick="showAbout(); return false;">About</a></li>
+                <li><a href="#" onclick="showHome(); return false;">Entries</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <h1>A Boy to Man Journey</h1>
+            <p>This is where I capture those flashes of clarity. It's not just a record of what I do, but of what I realize—about leadership, relationships, family, and the kind of man I want to become.</p>
+        </div>
+    </section>
+
+    <section class="content">
+        <div class="container">
+            <div id="home-section">
+                <div class="posts-grid" id="posts-grid">
+                    <!-- Blog posts will be generated here -->
+                </div>
+            </div>
+
+            <div id="post-detail" class="post-detail">
+                <!-- Individual post content will appear here -->
+            </div>
+
+            <div id="about-section" class="about-section">
+                <h2>About This Diary</h2>
+                <p>As I move through life, I'm learning that the road to manhood is paved with moments that hit you like a ton of bricks—epiphanies that shift how you see yourself, others, and the world.</p>
+                <p>This Diary of Epiphanies is where I capture those flashes of clarity. It's not just a record of what I do, but of what I realize—about leadership, relationships, family, and the kind of man I want to become.</p>
+                <p>Each entry is a lesson, a step from boy to man, written raw and real as I figure it out one truth at a time.</p>
+                <p>These aren't polished essays or perfect thoughts. They're messy, honest reflections on masculinity, purpose, relationships, and growth. Some days I've got it figured out. Other days I'm lost. But I'm learning, and I'm sharing it all here.</p>
+                <p>Welcome to the journey.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Diary of Epiphanies. All rights reserved. | Raw. Real. Unfiltered.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Diary entries data
+        const posts = [
+            {
+                id: 6,
+                title: "KRA & Tax Compliance Masterclass for Individuals in Kenya",
+                category: "Entry 006",
+                excerpt: "A detailed breakdown of the Kenya Revenue Authority and the key tax types and processes for individuals. Understanding these obligations is crucial for staying financially compliant.",
+                date: "November 6, 2025",
+                icon: "📋",
+                content: `
+                    <div class="intro-box">
+                        This is a detailed breakdown of the Kenya Revenue Authority (KRA) and the key tax types and processes for individuals. Understanding these obligations is crucial for staying financially compliant and avoiding penalties.
+                    </div>
+
+                    <h3>1. Key Tax Types for Individuals</h3>
+
+                    <p><strong>Pay As You Earn (PAYE)</strong></p>
+                    <p>What it is: Income tax on salaries and wages for employees.</p>
+                    <p>Who pays: Your employer deducts this from your gross salary and remits it to KRA.</p>
+                    <p>Rate: Progressive tax bands, meaning higher earners pay a higher percentage.</p>
+
+                    <p><strong>Income Tax for Self-Employed and Businesses</strong></p>
+                    <p>Annual Tax Return: Profits from self-employment are declared as part of your personal income. You declare gross income, deduct business expenses, and pay tax on the net profit according to individual tax bands.</p>
+                    <p>Turnover Tax (TOT): For gross annual sales between KES 1 million and KES 25 million, you can opt for TOT at a final rate of 1.5% of gross sales, filed monthly.</p>
+                    <p>Withholding Tax (WHT): If a client withholds 5% (for residents) from your payment for services, it is an advance tax that you claim back in your annual return.</p>
+
+                    <p><strong>Rental Income Tax</strong></p>
+                    <p>Monthly Rental Income (MRI) Tax: For gross annual rent below KES 15 million, a final tax is charged on the gross rent. As of January 1, 2024, the rate was 7.5%.</p>
+                    <p>Filing: This is filed monthly by the 20th of the following month.</p>
+                    <p>Over KES 15 Million: If your gross annual rent exceeds this amount, it is taxed under the normal individual income tax bands.</p>
+
+                    <p><strong>Capital Gains Tax (CGT)</strong></p>
+                    <p>What it is: Tax on the profit from selling property or shares.</p>
+                    <p>NSE Shares: CGT is 15% on the profit from selling shares on the Nairobi Securities Exchange. This is filed annually.</p>
+                    <p>International Shares: Profits from selling international shares are also subject to Kenya's CGT of 15%.</p>
+
+                    <p><strong>Other Contributions and Levies</strong></p>
+                    <p>Social Health Insurance Fund (SHIF): Mandatory deduction (replaced NHIF).</p>
+                    <p>Affordable Housing Levy (AHL): A levy on gross salary.</p>
+                    <p>National Social Security Fund (NSSF): Mandatory pension fund contribution.</p>
+
+                    <h3>2. Using the KRA iTax Portal</h3>
+
+                    <p><strong>How to File Your Tax Returns</strong></p>
+                    <p>1. Register: Ensure you have an active KRA PIN and an iTax account.</p>
+                    <p>2. Log In: Visit the iTax portal at https://itax.kra.go.ke/KRA-Portal/</p>
+                    <p>3. Choose Return Type: Select "File Returns" and choose "Income Tax Resident Individual".</p>
+                    <p>4. Download and Fill Form: Download the provided Excel or ODS form and fill in all your income details (e.g., from your P9 form if employed).</p>
+                    <p>5. Upload and Submit: Upload the completed form back to iTax to submit your return.</p>
+
+                    <p><strong>Filing Deadlines</strong></p>
+                    <p>The annual deadline for individual tax returns is June 30th.</p>
+                    <p>A penalty of KES 2,000 is charged for late filing.</p>
+
+                    <h3>3. Important Tax Reliefs and Deductions</h3>
+
+                    <p>Personal Relief: Annual relief of KES 28,800 for resident individuals.</p>
+                    <p>Insurance Relief: Up to 15% of life, education, or health insurance premiums, capped at KES 60,000 annually.</p>
+                    <p>Pension Contributions: Deductible up to KES 20,000 per month.</p>
+                    <p>Mortgage Interest: Relief is available up to KES 300,000 annually.</p>
+
+                    <h3>4. What You Need to Do</h3>
+
+                    <p>For Employment Income: Get your P9 form from your employer and use it to file your annual return by June 30th.</p>
+                    <p>For Other Income: Keep detailed records of all income and expenses for self-employment, rent, and investments.</p>
+                    <p>For All Investments: Remember to declare capital gains from share sales in your annual return.</p>
+
+                    <div class="intro-box">
+                        <strong>Disclaimer:</strong> This information is for educational purposes only and not financial advice. Tax laws and rates can change, so it's always best to stay updated with the Kenya Revenue Authority and seek professional advice if needed.
+                    </div>
+                `
+            },
+            {
+                id: 1,
+                title: "On Leadership, Not Masculinity",
+                category: "Entry 001",
+                excerpt: "Today I figured something out about all this talk around masculinity and a man's role in marriage. It's not about masculinity at all. It's about leadership, authority, taking charge.",
+                date: "May 3, 2025",
+                icon: "🤖",
+                content: `
+                    <p>Today I figured something out about all this talk around masculinity and a man's role in marriage.</p>
+
+                    <p>People keep saying a guy has to be in his "masculine state," whatever that means—like it's all about being some tough, stoic dude.</p>
+
+                    <p>I've been chewing on it, and I don't think it's about masculinity at all. It's about leadership, authority, taking charge.</p>
+
+                    <p>Every group needs someone to step up—society, a church, a marriage, whatever.</p>
+
+                    <p>I was thinking about those alpha pets we adopt.</p>
+
+                    <p>They don't care who's in the room—they just sense who's got that alpha energy, that certainty, and they submit.</p>
+
+                    <p>It's not about being a man or a woman; it's about projecting something solid. So in a marriage, if I don't take charge, then who's supposed to? Someone has to.</p>
+
+                    <p>If no one does, it's chaos—everything just drifts and falls apart.</p>
+
+                    <p>It's not like masculinity doesn't play a part—maybe it's how some guys naturally roll, or what people expect.</p>
+
+                    <p>But that's not the real deal.</p>
+
+                    <p>The real deal is someone grabbing the reins.</p>
+
+                    <p>And taking charge doesn't mean I've got to be some dictator barking orders.</p>
+
+                    <p>It's more about responsibility—making the call when it's tough, setting the tone, keeping things steady when life gets messy.</p>
+
+                    <p>If I don't do it, maybe she will, or maybe no one does—and that's when the tension starts brewing.</p>
+
+                    <p>I'm not saying it's all on me, or that it's gotta be the guy every time.</p>
+
+                    <p>Just that someone's got to lead, or the whole thing unravels. Learned that today, and it's sticking with me.</p>
+
+                    <p>Need to think more about what that looks like for me—how I show up when it counts.</p>
+                `
+            },
+            {
+                id: 2,
+                title: "How We Raise Boys and Girls Differently",
+                category: "Entry 002",
+                excerpt: "Today I was thinking back to that chat I had with a friend last Friday about raising kids, and it's been rattling around in my head. It all begins with how we teach them who's who.",
+                date: "May 3, 2025",
+                icon: "🤖",
+                content: `
+                    <p>Today I was thinking back to that chat I had with a friend last Friday about raising kids, and it's been rattling around in my head.</p>
+
+                    <p>I started telling her how it all begins—like when you've got a kid, you call your brother "Uncle Rufus" or your husband "Daddy" so the little one knows who's who.</p>
+
+                    <p>Moms are usually the ones doing that work, teaching the kid to say "Dad" or responding "Yes, Mom" so they figure out she's the mom.</p>
+
+                    <p>Dads don't really go around saying "Go tell Mom this" all fancy—they just say it. But it hit me: as the kid grows, it's the mom doing most of that early shaping, laying down the basics.</p>
+
+                    <p>Then it shifts.</p>
+
+                    <p>There's a point where raising a kid splits—like specializing.</p>
+
+                    <p>A daughter gets raised softer, more fragile.</p>
+
+                    <p>You hear it all the time: "Oh honey, darling, sweety," from Mom or Dad, teaching her she's to be protected, provided for, pampered.</p>
+
+                    <p>She learns to be a woman—nurturing, homely, respectful, ready to receive love.</p>
+
+                    <p>But a boy?</p>
+
+                    <p>That's where the tough stuff kicks in—authority, hardship lessons.</p>
+
+                    <p>No "Come here, baby" or "It's okay, Mommy's here."</p>
+
+                    <p>He's out with Dad, learning masculinity, getting exposed to the real world.</p>
+
+                    <p>We do this without even thinking—treating them different by instinct.</p>
+
+                    <p>It adds up.</p>
+
+                    <p>In a solid marriage, it balances out.</p>
+
+                    <p>The girl knows she's cared for and can lean on Dad or her brother if shit hits the fan.</p>
+
+                    <p>The boy grows up ready to step up, like if his sister's messed with, it's war time.</p>
+
+                    <p>Moms give that soft, feminine energy—love split equal but maybe a little extra for the boy.</p>
+
+                    <p>Dads flip it, doting on the girl more.</p>
+
+                    <p>Early on, the girl learns softness from Dad's care, the boy from Mom's.</p>
+
+                    <p>But the tough stuff?</p>
+
+                    <p>Boys need Dad for that masculinity—boxing, biking, facing the grind.</p>
+
+                    <p>Girls need Mom for the no-nonsense woman-to-woman talks, 'cause Dad'll just spoil her like a princess.</p>
+
+                    <p>I see it now: if a kid's raised by just a mom, the boys come out nice—too nice, soft—'cause they miss that masculine edge.</p>
+
+                    <p>Girls turn bitter, hardened, missing that gentle start.</p>
+
+                    <p>Not always, but it tracks.</p>
+
+                    <p>Boys around women stay sweet unless they figure out later they need to toughen up.</p>
+
+                    <p>Girls who say "Men are trash" or "What's a man even for?"—they never got that first true man in their life: a dad.</p>
+
+                    <p>That eternal love, pure care, soft and tough all at once.</p>
+
+                    <p>Without it, they don't even know what's missing, so they think men have nothing to offer.</p>
+
+                    <p>It's natural, I guess.</p>
+
+                    <p>As a man, I'd have to balance it—let the mom make a mama's boy, but I'd step in to toughen him up.</p>
+
+                    <p>Same with a daughter—spoil her, protect her, but let her mom sharpen her.</p>
+
+                    <p>We all do it without noticing.</p>
+
+                    <p>Makes me wonder how I'd handle it one day—bringing that mix so my kids don't end up half-built.</p>
+                `
+            },
+            {
+                id: 3,
+                title: "Why I'm Hitting Pause on Relationships",
+                category: "Entry 003",
+                excerpt: "Something's shifting in me today, and I think I'm close to just hitting pause on dating, relationships, all of it. Not forever, maybe, but for now—long enough to focus on me.",
+                date: "May 3, 2025",
+                icon: "🤖",
+                content: `
+                    <p>Something's shifting in me today, and I think I'm close to just hitting pause on dating, relationships, all of it.</p>
+
+                    <p>Not forever, maybe, but for now—long enough to focus on me.</p>
+
+                    <p>I've been chewing on this leadership thing since earlier, and it's messing with my head.</p>
+
+                    <p>I get it—I can lead myself, keep my own shit straight, but leading others?</p>
+
+                    <p>It's exhausting.</p>
+
+                    <p>People don't even want to be led half the time, and in relationships, it's like I've got to be this alpha just to make it work.</p>
+
+                    <p>Why?</p>
+
+                    <p>We're all adults here. I don't want to be dragging someone along or forcing it.</p>
+
+                    <p>Truth is, I'm at my best alone.</p>
+
+                    <p>No one to report to, no one relying on me—I'm free.</p>
+
+                    <p>I plan better, achieve more, feel this energy pushing me toward my mission.</p>
+
+                    <p>I think to hit my true potential, I've got to go solo for a while.</p>
+
+                    <p>Relationships pull me off track—I get too soft, too needy, clingy, all lovey-dovey, trusting way too much.</p>
+
+                    <p>Then I overthink everything, start wanting her to be a certain way just so I can feel peace.</p>
+
+                    <p>That's controlling, I know it, and it's because this world's a mess—heartbreaks and betrayals hit me hard.</p>
+
+                    <p>I'm talking heart shattered, panic attacks, can't-breathe hard.</p>
+
+                    <p>I can't keep rolling the dice on that. My mental health's worth more.</p>
+
+                    <p>I want to learn, build, grow—stack up everything I can until I'm solid, till I can lead without breaking a sweat.</p>
+
+                    <p>Right now, I don't trust myself to take charge in a way that doesn't compromise who I am.</p>
+
+                    <p>Marriages these days?</p>
+
+                    <p>They look like two people just tolerating each other, enduring.</p>
+
+                    <p>Screw that—I want a partnership I enjoy, one that's happy till the end, not some grind I've got to survive.</p>
+
+                    <p>Look at my mentors—rich, free, unmarried or kidless, traveling, laughing, switching countries like it's nothing.</p>
+
+                    <p>That's the life I'm craving.</p>
+
+                    <p>I want to work out, explore, meet people, raise a Doberman Pinscher—teach it loyalty, learn to lead through that.</p>
+
+                    <p>I want to feel young forever, hitting my peak every day.</p>
+
+                    <p>Later, maybe, when I've got my purpose locked in—resources, knowledge, all of it—I might raise kids.</p>
+
+                    <p>I'd lead them, provide, protect, profess what I've learned, pass down my masculine edge and let their mom bring the nurturing.</p>
+
+                    <p>They'd be damn lucky to have that, growing up whole because I waited till I was ready.</p>
+
+                    <p>People say it's better to grow with a girl, build together, that personal connection to the grind.</p>
+
+                    <p>I used to buy that, but now?</p>
+
+                    <p>Trusting someone to grow at my pace, in my direction—it's a long shot.</p>
+
+                    <p>She might, sure, but she could stall, speed past, or veer off.</p>
+
+                    <p>Luck's too shaky to bank on.</p>
+
+                    <p>I'd rather build myself up, become valuable, then find a woman who matches that.</p>
+
+                    <p>Not saying growing together makes her less, just that I can't bet my potential on it.</p>
+
+                    <p>I want to die knowing I lived all the way up—maxed out, no regrets.</p>
+
+                    <p>If I've got kids, I want them to carry that, live their potential, keep my legacy rolling.</p>
+
+                    <p>For now, though, it's me, my goals, and maybe that Doberman.</p>
+
+                    <p>Time to chase what's mine.</p>
+                `
+            },
+            {
+                id: 5,
+                title: "Investing Masterclass: From Kenya to Global Markets",
+                category: "Entry 005",
+                excerpt: "A comprehensive guide to investing in both Kenyan and international markets. Covering Dhow CSD, CDSC, and how to invest in international stocks like Tesla and Nvidia.",
+                date: "November 6, 2025",
+                icon: "📊",
+                content: `
+                    <div class="intro-box">
+                        This document provides a comprehensive guide to investing in both Kenyan and international markets, summarizing our recent conversation. It covers the processes for Dhow CSD and CDSC, explains how your bank and MMF fit in, and outlines the steps for investing in international stocks like Tesla and Nvidia.
+                    </div>
+
+                    <h3>1. The Two Kenyan Investment Platforms: Dhow CSD vs CDSC</h3>
+
+                    <p>The Dhow CSD, managed by the Central Bank of Kenya (CBK), is for government securities. The Central Depository and Settlement Corporation (CDSC), a separate entity, is for securities traded on the Nairobi Securities Exchange (NSE).</p>
+
+                    <p><strong>Dhow CSD - Purpose:</strong> An app and online portal for retail investors to directly buy, sell, and manage Kenyan government securities like Treasury bills and bonds.</p>
+
+                    <p><strong>Dhow CSD - Securities:</strong> Government securities (Treasury bonds and bills).</p>
+
+                    <p><strong>Dhow CSD - Managed by:</strong> The Central Bank of Kenya (CBK).</p>
+
+                    <p><strong>Dhow CSD - Access:</strong> Via the CBK website or a dedicated mobile app.</p>
+
+                    <p><strong>CDSC - Purpose:</strong> The central clearing, settlement, and depository service for securities traded on the Nairobi Securities Exchange (NSE).</p>
+
+                    <p><strong>CDSC - Securities:</strong> Shares and other listed securities on the NSE.</p>
+
+                    <p><strong>CDSC - Managed by:</strong> Central Depository and Settlement Corporation (CDSC), a company governed by the Capital Markets Authority (CMA).</p>
+
+                    <p><strong>CDSC - Access:</strong> Through a stockbroker (like AIBAXYS), who manages your account.</p>
+
+                    <h3>2. Process for Using the Dhow CSD (Government Securities)</h3>
+
+                    <p><strong>Step 1: Open a Dhow CSD Account</strong></p>
+                    <p>What you need: KRA PIN, clear passport photo, copy of National ID/Passport, and a Kenyan commercial bank account (your KCB account is fine).</p>
+                    <p>1. Visit the Dhow CSD online portal on the CBK website or download the mobile app.</p>
+                    <p>2. Click "Create Account" and follow the prompts.</p>
+                    <p>3. Fill in your details and your settlement bank details (your KCB account).</p>
+                    <p>4. Upload digital copies of your documents.</p>
+                    <p>5. Verify your email and wait for CBK approval.</p>
+
+                    <p><strong>Step 2: Buying Government Securities</strong></p>
+                    <p>1. Log in to your Dhow CSD account.</p>
+                    <p>2. Navigate to the "Auctions" section to see available Treasury bills and bonds.</p>
+                    <p>3. Select your preferred security and click "Create Bid".</p>
+                    <p>4. Choose "Non-Competitive Bid" for market rate acceptance (up to KES 20 million).</p>
+                    <p>5. Enter the amount (minimum KES 50,000, in multiples of KES 50,000).</p>
+
+                    <p><strong>Step 3: Payment</strong></p>
+                    <p>Wait for auction results (usually Thursday). If successful, CBK will send payment instructions.</p>
+                    <p>Initiate an RTGS (Real Time Gross Settlement) payment from your KCB bank account to the CBK account by the settlement date.</p>
+
+                    <p><strong>Step 4: Earning and Withdrawing</strong></p>
+                    <p>For T-bonds: Interest (coupons) is automatically deposited into your linked KCB account every six months.</p>
+                    <p>For T-bills: You receive the full face value (principal + interest) automatically into your KCB account upon maturity.</p>
+
+                    <h3>3. Process for Using the CDSC (NSE Shares) with AIBAXYS</h3>
+
+                    <p><strong>Step 1: Account Management</strong></p>
+                    <p>Since you have an account with AIBAXYS, they manage your CDS account with the CDSC. You don't interact directly with CDSC.</p>
+                    <p>Your KCB current account is used for funding and receiving payments.</p>
+
+                    <p><strong>Step 2: Buying Shares</strong></p>
+                    <p>Transfer funds from your KCB account to your AIBAXYS broker's trust account.</p>
+                    <p>Place a buy order through your AIBAXYS broker's platform.</p>
+
+                    <p><strong>Step 3: Earning and Withdrawing</strong></p>
+                    <p>Earning: You earn via dividends and capital gains.</p>
+                    <p>Withdrawing: You instruct AIBAXYS to transfer funds from selling shares or receiving dividends to your KCB bank account or M-Pesa.</p>
+
+                    <h3>4. Investing in International Companies (Tesla, Nvidia, etc.)</h3>
+
+                    <p>You cannot use your Kenyan Dhow CSD or CDSC account for this. You need a broker that offers global market access, such as AIBAXYS Global Markets or a specialized local or international platform.</p>
+
+                    <p><strong>Route 1: Use a Local Broker with Global Access</strong></p>
+                    <p>Examples: AIBAXYS Global Markets, Ndovu Wealth, Hisa</p>
+                    <p>1. Inquire with AIBAXYS about enabling your account for their Global Markets offering.</p>
+                    <p>2. Complete the necessary forms, including a W-8BEN form for U.S. stocks to reduce withholding tax.</p>
+                    <p>3. Fund your account via M-Pesa or bank transfer in KES. The broker handles the currency conversion.</p>
+                    <p>4. Search for the stock ticker (e.g., TSLA, NVDA) or an ETF (e.g., QQQ for NASDAQ) on the platform and place your order.</p>
+
+                    <p><strong>Route 2: Use an International Online Broker</strong></p>
+                    <p>Example: Interactive Brokers</p>
+                    <p>1. Open an account online and complete verification.</p>
+                    <p>2. Complete the W-8BEN form for U.S. tax purposes.</p>
+                    <p>3. Fund your account using an international wire transfer from your KCB account (incurring bank fees).</p>
+                    <p>4. Place your trade on their platform.</p>
+
+                    <h3>5. The Role of Your KCB Account and CIC MMF</h3>
+
+                    <p><strong>Your KCB Current Account</strong></p>
+                    <p>Function: Serves as the primary transactional account.</p>
+                    <p>For Dhow CSD: The "settlement bank account" for all payments.</p>
+                    <p>For CDSC/AIBAXYS: Used to transfer funds to your broker and receive proceeds.</p>
+
+                    <p><strong>Your CIC Asset Management MMF</strong></p>
+                    <p>Function: A separate, low-risk investment for short-term savings.</p>
+                    <p>As a Funding Source: You can withdraw from your MMF to your KCB account to fund your other investments.</p>
+                    <p>As a Holding Account: It's a great place to park cash that is awaiting investment, as it earns higher interest than a typical bank account.</p>
+
+                    <h3>6. Taxation and Filing Returns</h3>
+
+                    <p><strong>Dhow CSD (Government Securities)</strong></p>
+                    <p>Interest Income (Coupons): Subject to a final Withholding Tax (WHT) (often 10-15%). The CBK deducts this before paying you.</p>
+                    <p>Infrastructure Bonds: Interest from these is tax-exempt.</p>
+
+                    <p><strong>CDSC (NSE Shares)</strong></p>
+                    <p>Dividends: Subject to a final WHT of 5% for Kenyan residents. Your broker or the company deducts this.</p>
+                    <p>Capital Gains: Subject to Capital Gains Tax (CGT) of 15% on the profit from selling shares. You must declare this when filing your annual returns with the KRA.</p>
+
+                    <p><strong>International Stocks (e.g., US Market)</strong></p>
+                    <p>Dividends: Generally subject to a 15% WHT for Kenyan residents (thanks to the W-8BEN form).</p>
+                    <p>Capital Gains: Subject to Kenya's CGT of 15%. You are responsible for calculating and declaring this to the KRA.</p>
+
+                    <div class="intro-box">
+                        <strong>Disclaimer:</strong> This information is for educational purposes only and not financial advice. It is essential to conduct your own research or consult with a financial advisor before making any investment decisions. Tax laws can also change, so it's always wise to stay updated with KRA regulations.
+                    </div>
+                `
+            },
+            {
+                id: 4,
+                title: "When Chances Run Out",
+                category: "Entry 004",
+                excerpt: "Today I'm sitting with something heavy that's been sinking in: there's a point where you just run out of chances to give and to ask for. Like, logically, you can't keep circling back.",
+                date: "May 18, 2025",
+                icon: "🤖",
+                content: `
+                    <p>Today I'm sitting with something heavy that's been sinking in:</p>
+
+                    <p>there's a point where you just run out of chances to give and to ask for.</p>
+
+                    <p>Like, logically, you can't keep circling back to the same thing</p>
+
+                    <p>—relationships, friendships, whatever—</p>
+
+                    <p>hoping it'll magically fix itself.</p>
+
+                    <p>Second chances?</p>
+
+                    <p>Yeah, they make sense.</p>
+
+                    <p>We all screw up, so you give someone a shot to make it right.</p>
+
+                    <p>But third, fourth, fifth?</p>
+
+                    <p>That's not healthy.</p>
+
+                    <p>I'm starting to see that dragging it out past that point is like signing up for more hurt,</p>
+
+                    <p>more cycles of the same mess.</p>
+
+                    <p>There's this idea I came across:</p>
+
+                    <div class="intro-box">
+                        "Growth requires both forgiveness and boundaries; chances are finite to protect our well-being."
+                    </div>
+
+                    <p>It hits hard because it's true—</p>
+
+                    <p>endless chances risk:</p>
+
+                    <p><strong>Diminishing accountability:</strong> If someone keeps failing to change, they may not value the opportunity.</p>
+
+                    <p><strong>Emotional toll:</strong> Repeated hurt can drain your energy and distort your sense of self.</p>
+
+                    <p><strong>Stagnation:</strong> Staying stuck in a loop prevents you from moving forward.</p>
+
+                    <p>It's not just about giving chances, though.</p>
+
+                    <p>I've been on the other side, too,</p>
+
+                    <p>where I was the one given chances and still fucked it up.</p>
+
+                    <p>I remember feeling like I didn't even deserve another shot—</p>
+
+                    <p>like I was just explaining myself over and over, begging for one more try.</p>
+
+                    <p>It hit me:</p>
+
+                    <p>I don't have to keep putting myself through that.</p>
+
+                    <p>If I've already been given a chance and keep blowing it, I need to stop, own it, and move on.</p>
+
+                    <p>No more pleading.</p>
+
+                    <p>Chances ran low, and sometimes you just go.</p>
+
+                    <p>I was stupid back then, but I've learned now.</p>
+
+                    <p>It's like I'm finally getting that I've got to respect the limits, whether I'm giving or taking.</p>
+
+                    <p>This feels like a principle I'm starting to live by:</p>
+
+                    <div class="intro-box">
+                        "I offer forgiveness once to honor human potential, but I set boundaries to protect my growth. Chances expire when patterns persist, harm outweighs hope, or my values are compromised."
+                    </div>
+
+                    <p>It's like a rule for myself now—</p>
+
+                    <p>forgive once, sure, because people can grow.</p>
+
+                    <p>But if the same mistakes keep happening,</p>
+
+                    <p>if it's hurting more than it's helping,</p>
+
+                    <p>or if it's crossing what I stand for,</p>
+
+                    <p>I'm done.</p>
+
+                    <p>That goes for me, too—</p>
+
+                    <p>if I'm the one messing up,</p>
+
+                    <p>I need to recognize when I've burned through my shots and walk away instead of dragging it out.</p>
+
+                    <p>It's weird, but I'm thinking about it like a system.</p>
+
+                    <p>You give a second chance when there's a real shot at something better.</p>
+
+                    <p>But if the same crap keeps happening?</p>
+
+                    <p>That's your signal to cut it off, protect your energy, and move on—</p>
+
+                    <p>whether you're the one giving or needing the chance.</p>
+
+                    <p>It's not giving up—it's choosing yourself.</p>
+
+                    <p>And yeah, it hurts,</p>
+
+                    <p>especially when it's someone you care about,</p>
+
+                    <p>or when you're the one who blew it.</p>
+
+                    <p>But I'd rather deal with that pain than stay trapped in a loop that's going nowhere.</p>
+
+                    <p>This feels like a big one,</p>
+
+                    <p>another step toward figuring out who I want to be—</p>
+
+                    <p>a man who knows when to forgive,</p>
+
+                    <p>when to draw the line,</p>
+
+                    <p>and when to hold himself accountable.</p>
+                `
+            }
+        ];
+
+        // Render diary entries
+        function renderPosts() {
+            const grid = document.getElementById('posts-grid');
+            grid.innerHTML = posts.map(post => `
+                <div class="post-card" onclick="showPost(${post.id})">
+                    <div class="post-image">${post.icon}</div>
+                    <div class="post-content">
+                        <span class="post-category">${post.category}</span>
+                        <h3 class="post-title">${post.title}</h3>
+                        <p class="post-excerpt">${post.excerpt}</p>
+                        <div class="post-meta">${post.date}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Show individual post
+        function showPost(id) {
+            const post = posts.find(p => p.id === id);
+            const postDetail = document.getElementById('post-detail');
+            const homeSection = document.getElementById('home-section');
+            const aboutSection = document.getElementById('about-section');
+
+            postDetail.innerHTML = `
+                <a href="#" class="back-btn" onclick="showHome(); return false;">← Back to all entries</a>
+                <span class="post-category">${post.category}</span>
+                <h2>${post.title}</h2>
+                <div class="meta">${post.date}</div>
+                <div class="content-body">
+                    ${post.content}
+                </div>
+            `;
+
+            homeSection.style.display = 'none';
+            aboutSection.classList.remove('active');
+            postDetail.classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        // Show home page
+        function showHome() {
+            const postDetail = document.getElementById('post-detail');
+            const homeSection = document.getElementById('home-section');
+            const aboutSection = document.getElementById('about-section');
+
+            postDetail.classList.remove('active');
+            aboutSection.classList.remove('active');
+            homeSection.style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+
+        // Show about page
+        function showAbout() {
+            const postDetail = document.getElementById('post-detail');
+            const homeSection = document.getElementById('home-section');
+            const aboutSection = document.getElementById('about-section');
+
+            postDetail.classList.remove('active');
+            homeSection.style.display = 'none';
+            aboutSection.classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        // Initialize
+        renderPosts();
+    </script>
+</body>
+</html>
